@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOBETRACO SARL, douane et transit à Cotonou</title>
+<meta name="claude:search" content="Maquette de site vitrine pour un commissionnaire agréé en douane et transitaire à Cotonou. Le visiteur choisit le service, le mode de transport et le type de marchandise, puis envoie sa demande de devis sur WhatsApp. Fond bleu océan et orange conteneur, photos de port et de conteneurs.">
+<meta property="og:title" content="SOBETRACO SARL, douane et transit à Cotonou">
+<meta property="og:description" content="Dédouanement et transit au port de Cotonou, demande de devis sur WhatsApp.">
+<meta property="og:image" content="https://samed6.github.io/maquette/sobetraco/apercu.jpg">
+<meta property="og:url" content="https://samed6.github.io/maquette/sobetraco/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--fd:'Space Grotesk';--fdw:700;--fb:'IBM Plex Sans';--c1:#0a5fa8;--onc1:#fff;--acc:#ff7a1a;--onacc:#fff;--acc2:#0a5fa8;--hl:#ffb070;--ink:#0d1b2a;--mute:#4f5d6e;--bg:#ffffff;--soft:#eaf3fb;--line:#d5e3f0;--pane:#0a5fa8;--hbg:rgba(255,255,255,.94);--hink:#0d1b2a;--hline:#e0eaf4;--foot:#08325a;--onfoot:#c4d9ee;--shade:rgba(5,30,60,.88);--r:10px;--ar:4/3;color-scheme:light}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb),system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{font-family:var(--fd),Georgia,serif;font-weight:var(--fdw);line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.ph{border:1.5px dashed currentColor;border-radius:6px;padding:0 6px;white-space:nowrap;font-weight:700}
+header{position:sticky;top:0;z-index:40;background:var(--hbg);color:var(--hink);backdrop-filter:blur(10px);border-bottom:1px solid var(--hline)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:var(--fdw) 20px var(--fd),serif;letter-spacing:.2px;white-space:nowrap}
+.logo i{width:36px;height:36px;border-radius:12px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:800 15px var(--fb),sans-serif;font-style:normal}
+header nav{display:flex;gap:22px;margin-left:auto;font-weight:700}
+header nav a{text-decoration:none;opacity:.8}
+header nav a:hover{opacity:1}
+.cartbtn{white-space:nowrap;margin-left:10px;display:flex;align-items:center;gap:8px;background:var(--c1);color:var(--onc1);border:0;border-radius:999px;padding:9px 16px;font-weight:800;min-height:44px}
+.cartbtn b{background:var(--acc);color:var(--onacc);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+.cartbtn.pop b{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.5)}}
+@media(max-width:760px){header nav{display:none}.cartbtn{margin-left:auto}}
+.hero{position:relative;overflow:hidden;background:var(--c1);color:var(--onc1)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:52px;padding-bottom:68px}
+.hero h1{font-size:clamp(36px,5.6vw,60px)}
+.rot{display:inline-grid;color:var(--hl)}
+.rot span{grid-area:1/1;opacity:0;transform:translateY(60%);transition:.6s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.rot span.on{opacity:1;transform:none}
+.rot span.off{opacity:0;transform:translateY(-60%)}
+.hero p.lead{font-size:18px;max-width:34em;opacity:.92;margin:18px 0 26px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:var(--r);padding:14px 20px;font-weight:800;text-decoration:none;min-height:48px;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.wa{background:#25d366;color:#06301a}
+.btn.light{background:var(--bg);color:var(--ink)}
+.btn.acc{background:var(--acc);color:var(--onacc)}
+.btn.c1{background:var(--c1);color:var(--onc1)}
+.btn svg{width:20px;height:20px;flex:none}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-weight:700;font-size:14px;opacity:.92}
+.trust span{display:flex;gap:7px;align-items:center}
+.trust i{width:8px;height:8px;border-radius:50%;background:var(--hl);flex:none}
+.stage{position:relative;aspect-ratio:4/4.3}
+.stage .main{position:absolute;inset:0 8% 10% 0;border-radius:calc(var(--r)*2);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.stage .main img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.16) translate(-3%,2%)}}
+.stage .fl{position:absolute;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3);border:4px solid var(--bg);border-radius:calc(var(--r)*1.4)}
+.stage .fl img{width:100%;height:100%;object-fit:cover}
+.stage .f1{right:0;top:4%;width:30%;aspect-ratio:3/4;animation:float 6s ease-in-out infinite}
+.stage .f2{right:16%;bottom:0;width:26%;aspect-ratio:1;animation:float 7s ease-in-out -2s infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(-2deg)}}
+.tag{position:absolute;left:-14px;bottom:16%;background:var(--bg);color:var(--ink);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.28);animation:float 8s ease-in-out -1s infinite;max-width:82%}
+.tag img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.tag .dotg{width:44px;height:44px;border-radius:12px;background:#25d366;color:#06301a;display:grid;place-items:center;flex:none}
+.tag .dotg svg{width:24px;height:24px}
+.tag small{display:block;color:var(--mute);font-size:12px}
+.tag b{font-size:14px}
+.hero.full{min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff}
+.hero.full .bgimg{position:absolute;inset:0}
+.hero.full .bgimg img{width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
+.hero.full::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.4) 0%,var(--shade) 62%)}
+.hero.full .wrap{position:relative;z-index:2;grid-template-columns:1fr;padding-bottom:56px}
+.hero.full .wrap>div{max-width:680px}
+.hero.full .tag{position:static;margin-top:22px;width:max-content;max-width:100%}
+.hero.split .pic{position:relative;aspect-ratio:1;max-width:560px;width:100%;margin:0 auto}
+.hero.split .pic .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--hl);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero.split .pic .disc{position:absolute;inset:7%;border-radius:50%;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.hero.split .pic .disc img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+.hero.split .pic .orb{position:absolute;width:28%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:5px solid var(--bg);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.hero.split .pic .orb img{width:100%;height:100%;object-fit:cover}
+.hero.split .o1{right:-2%;top:6%;animation:float 6s ease-in-out infinite}
+.hero.split .o2{left:-2%;bottom:8%;animation:float 7s ease-in-out -3s infinite}
+.hero.split .tag{left:auto;right:0;bottom:-2%}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:28px;gap:30px}.stage,.hero.split .pic{max-width:500px;width:100%;margin:0 auto}.stage .tag{left:0}}
+.band{background:var(--acc);color:var(--onacc);overflow:hidden;white-space:nowrap;font:var(--fdw) 16px var(--fd),serif;padding:14px 0}
+.band div{display:inline-flex;gap:34px;animation:mq 30s linear infinite;padding-right:34px}
+.band span:nth-child(even){opacity:.65}
+@keyframes mq{to{transform:translateX(-100%)}}
+section{padding:72px 0}
+.kick{font-weight:800;color:var(--acc2);margin:0 0 8px;font-size:15px}
+h2{font-size:clamp(28px,3.8vw,44px)}
+.sub{color:var(--mute);max-width:40em;margin:12px 0 0}
+.alt{background:var(--soft)}
+.dark{background:var(--c1);color:var(--onc1)}
+.dark .sub{color:inherit;opacity:.8}
+.dark .kick{color:var(--hl)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.chip.on{background:var(--c1);border-color:var(--c1);color:var(--onc1)}
+.chip i{width:14px;height:14px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:22px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+@media(max-width:620px){.grid.wide{grid-template-columns:1fr}}
+.card{background:var(--bg);border-radius:calc(var(--r)*1.4);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;opacity:0;transform:translateY(24px) scale(.97);animation:cin .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cin{to{opacity:1;transform:none}}
+.card .pic{position:relative;aspect-ratio:var(--ar);overflow:hidden;border:0;padding:0;background:var(--soft);width:100%}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .pic img{transform:scale(1.08)}
+.card .pic .pane{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px;background:var(--pane);color:var(--onc1)}
+.card .pic .pane b{font:var(--fdw) 22px var(--fd),serif;line-height:1.1}
+.card .pic .pane small{display:block;margin-top:8px;font-size:13px;opacity:.85}
+.card .type{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.93);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;color:#222}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font:800 16px var(--fb),sans-serif;line-height:1.25}
+.card .meta{font-size:13px;color:var(--mute)}
+.specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.specs span{font-size:12px;background:var(--soft);border-radius:8px;padding:3px 8px;font-weight:700}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.price{font-weight:800;font-size:13px;color:var(--acc2)}
+.add{width:44px;height:44px;border-radius:14px;border:0;background:var(--c1);color:var(--onc1);font-size:24px;line-height:1;display:grid;place-items:center;flex:none}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.steps::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:4px;background:var(--line);border-radius:4px}
+.steps::after{content:"";position:absolute;left:8%;top:27px;height:4px;width:0;background:var(--acc);border-radius:4px;transition:width 1.8s ease .2s}
+.steps.in-view::after{width:84%}
+.step{position:relative;text-align:center;padding:0 6px}
+.step .n{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;background:var(--bg);border:4px solid var(--c1);display:grid;place-items:center;font:800 20px var(--fb),sans-serif;color:var(--c1);position:relative;z-index:1}
+.step h3{font:800 17px var(--fb),sans-serif}
+.step p{color:var(--mute);margin:6px 0 0;font-size:15px}
+@media(max-width:700px){.steps{grid-template-columns:1fr;gap:22px}.steps::before,.steps::after{left:27px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.steps::after{height:0;bottom:auto;transition:height 1.8s ease .2s}.steps.in-view::after{height:calc(100% - 20px);width:4px}.step{display:grid;grid-template-columns:58px 1fr;gap:16px;text-align:left}.step .n{margin:0}}
+.infos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.info{background:var(--soft);border-radius:calc(var(--r)*1.2);padding:18px}
+.info b{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.info span{font-weight:800}
+@media(max-width:860px){.infos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.infos{grid-template-columns:1fr}}
+.final{background:var(--c1);color:var(--onc1);border-radius:calc(var(--r)*2);padding:36px;margin-top:40px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.final h2{font-size:clamp(24px,3vw,36px)}
+.final p{margin:8px 0 0;opacity:.85}
+footer{background:var(--foot);color:var(--onfoot);padding:34px 0 110px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between}
+.mbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;display:none;gap:10px;background:var(--bg);border-radius:20px;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.mbar button,.mbar a{flex:1;justify-content:center;white-space:nowrap;padding:14px 10px}
+@media(max-width:760px){.mbar{display:flex}}
+.scrim{position:fixed;inset:0;background:rgba(10,10,20,.55);z-index:60;opacity:0;pointer-events:none;transition:.3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:61;left:50%;bottom:0;width:min(980px,100%);max-height:92vh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;transform:translate(-50%,105%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:translate(-50%,0)}
+.sheet:not(.on),.drawer:not(.on){visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.grab{width:46px;height:5px;border-radius:5px;background:var(--line);margin:10px auto 0}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);font-size:22px;z-index:2}
+.pd{display:grid;grid-template-columns:1fr 1.1fr;gap:26px;padding:18px 22px 26px}
+.pd .big{border-radius:20px;overflow:hidden;aspect-ratio:var(--ar);background:var(--pane) center/cover;position:relative;color:var(--onc1);display:grid;place-items:center;text-align:center;padding:16px;font:var(--fdw) 26px var(--fd),serif}
+.pd h3{font-size:26px;margin-top:4px}
+.pd .code{color:var(--mute);font-size:14px;margin-top:6px}
+.pd p.desc{color:var(--mute);margin:12px 0}
+.lbl{font-weight:800;font-size:14px;margin:16px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;min-height:44px;text-align:left}
+.seg button.on{border-color:var(--c1);background:var(--c1);color:var(--onc1)}
+.seg small{display:block;font-weight:500;font-size:12px;opacity:.8}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px}
+.qty output{min-width:32px;text-align:center;font-weight:800}
+.pd .acts{display:grid;gap:10px;margin-top:20px}
+.hint{margin-top:10px;font-size:13px;background:var(--soft);border-radius:12px;padding:10px 12px}
+@media(max-width:700px){.pd{grid-template-columns:1fr;padding:14px 16px 24px;gap:14px}.pd .big{width:62%;margin:0 auto;max-height:40vh}}
+.drawer{position:fixed;z-index:61;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px}
+.dh h3{font-size:22px}
+.dbody{flex:1;overflow:auto;padding:8px 18px 18px}
+.it{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it .th{width:56px;height:56px;object-fit:cover;border-radius:12px;background:var(--pane)}
+.it b{display:block;font-size:15px}
+.it small{color:var(--mute)}
+.it button{border:0;background:var(--soft);border-radius:10px;width:40px;height:40px}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.fld{display:grid;gap:6px;margin-top:14px;font-weight:700;font-size:14px}
+.fld input,.fld select,.fld textarea{font:inherit;font-weight:400;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus,.chip:focus-visible,.btn:focus-visible,.seg button:focus-visible,.add:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bubble{margin-top:16px;background:#e7f8dc;color:#111;border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:14px;white-space:pre-wrap;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.bubble small{display:block;color:#557055;margin-bottom:6px;font-weight:700}
+.dfoot{padding:14px 18px 20px;border-top:1px solid var(--line)}
+.dfoot .btn{width:100%;justify-content:center}
+.dot{position:fixed;z-index:80;width:18px;height:18px;border-radius:50%;background:var(--acc);pointer-events:none;transition:transform .7s cubic-bezier(.5,-0.3,.6,1),opacity .7s}
+.toast{white-space:nowrap;position:fixed;left:50%;bottom:90px;z-index:90;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;transition:.35s;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in-view{opacity:1;transform:none}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:860px){.tiles{grid-template-columns:1fr}}
+.tile{background:var(--bg);color:var(--ink);border-radius:calc(var(--r)*1.4);padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.tile .ic{width:48px;height:48px;border-radius:14px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font:800 18px var(--fb),sans-serif}
+.tile h3{font-size:22px}
+.tile p{margin:0;color:var(--mute)}
+.tile .btn{margin-top:auto;align-self:flex-start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:28px}}
+.photo{border-radius:calc(var(--r)*2);overflow:hidden;aspect-ratio:4/3.4;box-shadow:0 24px 50px rgba(0,0,0,.18)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.waform{background:var(--bg);color:var(--ink);border-radius:calc(var(--r)*1.6);padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.15)}
+.waform .btn{width:100%;justify-content:center;margin-top:18px}
+.rows{display:grid;gap:12px;margin-top:28px}
+.rowb{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.rowb .t{font-weight:800}
+.rowb .t small{display:block;font-weight:500;opacity:.75;font-size:13px}
+.rowb .tr{height:42px;border-radius:12px;background:rgba(127,127,127,.15);overflow:hidden}
+.rowb .fi{height:100%;width:0;border-radius:12px;background:var(--acc);color:var(--onacc);display:flex;align-items:center;padding:0 12px;font-weight:800;font-size:14px;white-space:nowrap;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in-view .rowb .fi{width:var(--w)}
+@media(max-width:560px){.rowb{grid-template-columns:1fr;gap:6px}}
+.checks{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.checks li{position:relative;padding:3px 0 3px 40px;min-height:28px}
+.checks li::before{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.lookbook{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,30%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;padding-bottom:8px}
+.lookbook figure{margin:0;scroll-snap-align:start;border-radius:calc(var(--r)*1.6);overflow:hidden;position:relative;aspect-ratio:3/4}
+.lookbook img{width:100%;height:100%;object-fit:cover}
+.lookbook figcaption{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(255,255,255,.93);color:#111;border-radius:14px;padding:8px 12px;font-weight:700;font-size:14px}
+@media(max-width:600px){.lookbook{grid-auto-columns:78%}}
+.lbnav{display:flex;gap:10px;margin-top:14px}
+.lbnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:20px}
+.days{display:flex;gap:8px;overflow-x:auto;margin-top:24px;padding-bottom:4px}
+.days button{flex:none;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:800;min-height:48px}
+.days button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.menu{margin-top:18px;background:var(--bg);border-radius:calc(var(--r)*1.4);border:1px solid var(--line);padding:6px 18px}
+.menu div{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.menu div:last-child{border:0}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.big2 div{border-radius:calc(var(--r)*1.6);padding:24px;background:var(--bg);color:var(--ink)}
+.big2 b{display:block;font:var(--fdw) clamp(44px,8vw,80px)/1 var(--fd),serif;color:var(--acc2)}
+@media(max-width:520px){.big2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.card{opacity:1;transform:none}}
+
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="SOBETRACO SARL, accueil"><i>SB</i>SOBETRACO</a>
+  <nav><a href="#boutique">Services</a><a href="#documents">Documents</a><a href="#commander">Devis</a></nav>
+  <button class="cartbtn" id="cartBtn" aria-label="Ouvrir ma demande">Ma demande <b id="cnt">0</b></button>
+</div></header>
+<main id="top">
+<section class="hero full" style="padding:0"><div class="bgimg" aria-hidden="true"><img src="img/sobe-hero.jpg" alt=""></div><div class="wrap"><div class="rv"><h1>Votre marchandise,<br><span class="rot" aria-live="polite"><span class="on">dédouanée</span><span>en transit</span><span>suivie</span></span><br>sans perdre de temps.</h1><p class="lead">SOBETRACO SARL, commissionnaire agréé en douane à Cotonou, s'occupe des formalités de vos marchandises. Décrivez votre envoi, la demande de devis part sur WhatsApp.</p>
+      <div class="ctas"><a class="btn acc" href="#boutique">Voir les services</a><a class="btn wa waLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>Demander un devis</a></div>
+      <div class="trust"><span><i></i>Commissionnaire agréé en douane</span><span><i></i>Transit</span><span><i></i>Zongo, Cotonou</span></div><div class="tag"><span class="dotg"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg></span><div><small>Demande de devis envoyée</small><b>Conteneur, voie maritime, import</b></div></div></div></div></section>
+<div class="band" aria-hidden="true"><div><span>Dédouanement import</span><span>Dédouanement export</span><span>Transit</span><span>Port de Cotonou</span><span>Formalités</span></div><div><span>Dédouanement import</span><span>Dédouanement export</span><span>Transit</span><span>Port de Cotonou</span><span>Formalités</span></div></div>
+<section id="boutique" class="alt"><div class="wrap">
+  <div class="rv"><p class="kick">Nos services</p><h2>Dites-nous ce que vous faites venir.</h2><p class="sub">Touchez un service pour préciser le mode de transport et le type de marchandise.</p></div>
+  <div class="chips" id="chips"><button class="chip on" data-f="all">Tous</button><button class="chip" data-f="douane">Douane</button><button class="chip" data-f="transit">Transit</button></div>
+  
+  <p class="note">Liste des services à valider par SOBETRACO SARL.</p>
+  <div class="grid wide" id="grid"></div>
+</div></section>
+<section id="documents" class="dark"><div class="wrap two">
+  <div class="rv"><p class="kick">Pour aller plus vite</p><h2>Les documents souvent demandés.</h2>
+  <p class="sub">Liste indicative, à valider par SOBETRACO SARL selon votre marchandise.</p>
+  <ul class="checks"><li><span>Facture commerciale</span></li><li><span>Connaissement ou lettre de transport aérien</span></li><li><span>Liste de colisage</span></li><li><span>Autres pièces selon la marchandise : <span class="ph">à compléter</span></span></li></ul></div>
+  <div class="photo rv"><img src="img/sobe-quai.jpg" alt="Conteneurs vus du ciel"></div>
+ </div></section>
+<section id="commander"><div class="wrap">
+  <div class="rv"><p class="kick">Devis</p><h2>Votre demande en trois étapes.</h2></div>
+  <div class="steps"><div class="step"><div class="n">1</div><div><h3>Choisissez</h3><p>Le service, le transport et la marchandise.</p></div></div><div class="step"><div class="n">2</div><div><h3>Précisez</h3><p>La date d'arrivée prévue.</p></div></div><div class="step"><div class="n">3</div><div><h3>Envoyez</h3><p>SOBETRACO vous répond avec un devis sur WhatsApp.</p></div></div></div>
+  <div class="infos rv"><div class="info"><b>Bureau</b><span>Zongo, rue de l'ancienne pharmacie, Cotonou</span></div><div class="info"><b>Horaires</b><span><span class="ph">à compléter</span></span></div><div class="info"><b>Agrément</b><span><span class="ph">numéro à compléter</span></span></div><div class="info"><b>WhatsApp</b><span>+229 97 67 63 51</span></div></div>
+  <div class="final rv"><div><h2>Une marchandise arrive bientôt ?</h2><p>Préparez le dédouanement avec SOBETRACO, sur WhatsApp.</p></div><a class="btn wa waLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>Écrire à SOBETRACO</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>SOBETRACO SARL, douane et transit, Cotonou</span><span>Maquette de démonstration, photos d'exemple</span></div></footer>
+<div class="mbar"><button class="btn light" id="mCart" style="border:1.5px solid var(--line)">Ma demande · <span id="cnt2">0</span></button><a class="btn wa waLink" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Fiche">
+  <div class="grab"></div><button class="x" id="sx" aria-label="Fermer">✕</button>
+  <div class="pd">
+    <div class="big" id="pBig"></div>
+    <div>
+      <div class="kick" id="pType"></div><h3 id="pName"></h3><div class="code" id="pCode"></div><p class="desc" id="pDesc"></p>
+      <div id="pOpts"></div><label class="fld" for="pDate">Arrivée prévue<input type="date" id="pDate"></label>
+      <p class="hint" id="pHint" hidden></p>
+      <div class="acts"><button class="btn c1" id="pAdd" style="justify-content:center">Ajouter à ma demande</button><a class="btn wa" id="pWa" href="#" target="_blank" rel="noopener" style="justify-content:center"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>Demander un devis sur WhatsApp</a></div>
+    </div>
+  </div>
+</div>
+<aside class="drawer" id="drawer" aria-label="Ma demande">
+  <div class="dh"><h3>Ma demande</h3><button class="x" id="dx" style="position:static" aria-label="Fermer">✕</button></div>
+  <div class="dbody">
+    <div id="items"></div>
+    <label class="fld" for="cName">Votre nom<input id="cName" autocomplete="name" placeholder="Ex. Aïcha"></label>
+    <label class="fld" for="cPlace">Société ou remarque (facultatif)<input id="cPlace" placeholder="Ex. nom de votre société"></label>
+    <div class="bubble" id="bubble"></div>
+  </div>
+  <div class="dfoot"><a class="btn wa" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></svg>Envoyer ma demande de devis</a></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<script>window.__C={"code": "SB", "types": {"douane": "Douane", "transit": "Transit"}, "price": "Devis sur demande", "addLabel": "Ajouter à ma demande", "added": "Ajouté à votre demande", "noQty": true, "opts": {"*": [{"k": "Transport", "c": [["Maritime", ""], ["Aérien", ""], ["Routier", ""]]}, {"k": "Marchandise", "c": [["Conteneur", ""], ["Véhicule", ""], ["Colis ou groupage", ""]]}]}, "dateKey": "Arrivée prévue", "hello": "Bonjour SOBETRACO, je souhaite un devis pour :", "helloShort": "Bonjour SOBETRACO, je voudrais un devis pour un dédouanement.", "bye": "Merci de me recontacter avec un devis.", "placeKey": "Société ou remarque", "emptyTxt": "Aucun service choisi. Touchez + sur un service.", "slug": "sobetraco", "num": "22997676351", "items": [{"id": "D01", "t": "douane", "n": "Dédouanement à l'import", "img": "sobe-quai", "meta": "Marchandises qui arrivent au Bénin", "d": "Préparation et dépôt des formalités pour sortir vos marchandises."}, {"id": "D02", "t": "douane", "n": "Dédouanement à l'export", "img": "", "pane": "Export", "paneSub": "Photo à ajouter", "meta": "Marchandises qui quittent le Bénin", "d": "Formalités pour les marchandises qui partent du Bénin."}, {"id": "T01", "t": "transit", "n": "Transit et suivi", "img": "sobe-hero", "meta": "Du port jusqu'à vous", "d": "Organisation du passage de la marchandise et suivi jusqu'à la livraison."}, {"id": "T02", "t": "transit", "n": "Conseil et formalités", "img": "", "pane": "Conseil", "paneSub": "Avant d'expédier", "meta": "Avant d'expédier ou d'acheter", "d": "Questions sur les documents à préparer avant un envoi."}]};</script>
+<script>
+{
+const C=window.__C;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=C.items,KEY=C.slug+'-cart';
+let cart=[];try{cart=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const wa=t=>'https://wa.me/'+C.num+'?text='+encodeURIComponent(t);
+const optTxt=o=>Object.entries(o||{}).filter(([k,v])=>v).map(([k,v])=>k+' : '+v).join(', ');
+const line=(it,i)=>`${i+1}. ${it.n} (${C.code}-${it.id})${optTxt(it.o)?', '+optTxt(it.o):''}${C.noQty?'':', x'+it.q}`;
+function msg(items){
+  const nm=$('#cName').value.trim(),pl=$('#cPlace').value.trim();
+  return `${C.hello}\n${items.map(line).join('\n')}${nm?`\nNom : ${nm}`:''}${pl?`\n${C.placeKey} : ${pl}`:''}\n${C.bye}`;
+}
+$$('.waLink').forEach(a=>a.href=wa(C.helloShort));
+$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
+
+/* mots du titre */
+const rw=$$('.rot span');let ri=0;
+if(rw.length>1)setInterval(()=>{rw[ri].className='off';ri=(ri+1)%rw.length;rw.forEach((s,i)=>{if(i===ri)s.className='on';else if(s.className!=='off')s.className=''});setTimeout(()=>rw.forEach((s,i)=>{if(i!==ri)s.className=''}),650)},2300);
+
+/* catalogue */
+let filt='all',cfilt='';
+const pic=p=>p.img?`<img src="img/${p.img}.jpg" alt="${esc(p.n)}" loading="lazy">`:`<span class="pane"><span><b>${esc(p.pane||p.n)}</b><small>${esc(p.paneSub||'Photo à ajouter')}</small></span></span>`;
+function draw(){
+  $('#grid').innerHTML=P.filter(p=>(filt==='all'||p.t===filt)&&(!cfilt||p.col===cfilt)).map((p,i)=>`<article class="card" style="animation-delay:${i*60}ms">
+   <button class="pic" data-open="${p.id}" aria-label="Voir ${esc(p.n)}">${pic(p)}<span class="type">${esc(C.types[p.t]||'')}</span></button>
+   <div class="body"><h3>${esc(p.n)}</h3><div class="meta">${esc(p.meta||'')}</div>${p.specs?`<div class="specs">${p.specs.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
+   <div class="row"><span class="price">${esc(p.price||C.price)}</span><button class="add" data-quick="${p.id}" aria-label="${esc(C.addLabel)} ${esc(p.n)}">+</button></div></div></article>`).join('')||`<p class="empty">${esc(C.none||'Aucun article pour ce filtre.')}</p>`;
+}
+draw();
+$$('#chips .chip').forEach(c=>c.onclick=()=>{$$('#chips .chip').forEach(x=>x.classList.toggle('on',x===c));filt=c.dataset.f;draw()});
+$$('#cchips .chip').forEach(c=>c.onclick=()=>{const on=!c.classList.contains('on');$$('#cchips .chip').forEach(x=>x.classList.toggle('on',x===c&&on));cfilt=on?c.dataset.c:'';draw();$('#boutique').scrollIntoView()});
+$$('[data-gocol]').forEach(b=>b.onclick=()=>{const c=b.dataset.gocol;$$('#cchips .chip').forEach(x=>x.classList.toggle('on',x.dataset.c===c));cfilt=c;filt='all';$$('#chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.f==='all'));draw();$('#boutique').scrollIntoView()});
+$$('[data-go]').forEach(c=>c.onclick=()=>{const g=c.dataset.go;$$('#chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.f===g));filt=g;draw();$('#boutique').scrollIntoView()});
+
+/* fiche */
+let cur,sel={},q=1;
+const opts=p=>C.opts[p.t]||C.opts['*']||[];
+function open(id){
+  cur=P.find(p=>p.id===id);q=1;sel={};
+  opts(cur).forEach(g=>sel[g.k]=g.c[g.d||0][0]);
+  $('#pType').textContent=C.types[cur.t]||'';$('#pName').textContent=cur.n;$('#pCode').textContent='Réf. '+C.code+'-'+cur.id+(cur.meta?' · '+cur.meta:'');$('#pDesc').textContent=cur.d||'';
+  const b=$('#pBig');if(cur.img){b.style.backgroundImage=`url(img/${cur.img}.jpg)`;b.textContent=''}else{b.style.backgroundImage='';b.textContent=cur.pane||cur.n}
+  $('#pOpts').innerHTML=opts(cur).map(g=>`<div class="lbl">${esc(g.k)}</div><div class="seg" data-k="${esc(g.k)}">${g.c.map(([a,s])=>`<button type="button" class="${sel[g.k]===a?'on':''}" data-v="${esc(a)}">${esc(a)}${s?`<small>${esc(s)}</small>`:''}</button>`).join('')}</div>`).join('');
+  if($('#pDate'))$('#pDate').value='';if($('#pNote'))$('#pNote').value='';
+  const h=$('#pHint');if(h){const t=(C.hint&&(C.hint[cur.t]||C.hint['*']))||'';h.textContent=t;h.hidden=!t}
+  upd();$('#scrim').classList.add('on');$('#sheet').classList.add('on');
+}
+function curO(){const o={...sel};const d=$('#pDate');if(d&&d.value)o[C.dateKey]=new Date(d.value+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});const n=$('#pNote');if(n&&n.value.trim())o[C.noteKey]=n.value.trim();return o}
+function upd(){$('#qv')&&($('#qv').textContent=q);$('#pWa').href=wa(msg([{...cur,o:curO(),q}]))}
+function close(){$('#sheet').classList.remove('on');$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){open(o.dataset.open);return}
+  const k=e.target.closest('[data-quick]');if(k){const p=P.find(x=>x.id===k.dataset.quick);const s={};opts(p).forEach(g=>s[g.k]=g.c[g.d||0][0]);add({...p,o:s,q:1},k);return}
+  const v=e.target.closest('#pOpts .seg button');if(v){const g=v.parentElement;sel[g.dataset.k]=v.dataset.v;[...g.children].forEach(b=>b.classList.toggle('on',b===v));upd()}
+});
+$('#qm')&&($('#qm').onclick=()=>{q=Math.max(1,q-1);upd()});$('#qp')&&($('#qp').onclick=()=>{q++;upd()});
+['#pDate','#pNote'].forEach(s=>$(s)&&$(s).addEventListener('input',upd));
+$('#sx').onclick=close;$('#dx').onclick=close;$('#scrim').onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#pAdd').onclick=e=>{add({...cur,o:curO(),q},e.currentTarget);setTimeout(close,500)};
+
+/* panier */
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}}
+function add(it,from){
+  const sig=JSON.stringify(it.o);const ex=cart.find(c=>c.id===it.id&&JSON.stringify(c.o)===sig);
+  if(ex){if(!C.noQty)ex.q+=it.q}else cart.push({id:it.id,t:it.t,n:it.n,img:it.img||'',o:it.o,q:it.q});save();
+  const r=from.getBoundingClientRect(),tb=$('#cartBtn').getBoundingClientRect(),d=document.createElement('div');d.className='dot';d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';document.body.appendChild(d);
+  requestAnimationFrame(()=>{d.style.transform=`translate(${tb.left+tb.width/2-r.left-r.width/2}px,${tb.top+tb.height/2-r.top-r.height/2}px) scale(.5)`;d.style.opacity='.3'});
+  setTimeout(()=>{d.remove();const b=$('#cartBtn');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')},700);
+  toast(C.added);cartUI();
+}
+function cartUI(){
+  const n=C.noQty?cart.length:cart.reduce((s,c)=>s+c.q,0);$('#cnt').textContent=n;$('#cnt2').textContent=n;
+  $('#items').innerHTML=cart.length?cart.map((c,i)=>`<div class="it">${c.img?`<img class="th" src="img/${c.img}.jpg" alt="">`:'<span class="th"></span>'}<div><b>${esc(c.n)}</b><small>${esc([optTxt(c.o),C.noQty?'':'x'+c.q].filter(Boolean).join(' · '))}</small></div><button data-rm="${i}" aria-label="Retirer">✕</button></div>`).join(''):`<p class="empty">${esc(C.emptyTxt)}</p>`;
+  const m=msg(cart);$('#bubble').innerHTML='<small>Aperçu du message WhatsApp</small>'+esc(cart.length?m:'Ajoutez un article pour voir le message.');
+  $('#send').href=wa(m);$('#send').style.opacity=cart.length?1:.5;
+}
+$('#items').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){cart.splice(+b.dataset.rm,1);save();cartUI()}};
+['#cName','#cPlace'].forEach(s=>$(s).addEventListener('input',cartUI));
+const openCart=()=>{cartUI();$('#scrim').classList.add('on');$('#drawer').classList.add('on')};
+$('#cartBtn').onclick=openCart;$('#mCart').onclick=openCart;
+cartUI();
+
+/* formulaires vers WhatsApp */
+$$('.waform').forEach(f=>{
+  const a=f.querySelector('a.btn'),u=()=>{const parts=[...f.querySelectorAll('[data-k]')].map(i=>[i.dataset.k,(i.value||'').trim()]).filter(([k,v])=>v);a.href=wa(f.dataset.intro+(parts.length?'\n'+parts.map(([k,v])=>k+' : '+v).join('\n'):'')+'\n'+(f.dataset.outro||''))};
+  f.addEventListener('input',u);f.addEventListener('change',u);f.addEventListener('submit',e=>e.preventDefault());u();
+});
+/* jours du menu */
+$$('.days button').forEach(b=>b.onclick=()=>{$$('.days button').forEach(x=>x.classList.toggle('on',x===b));const m=$('#menuDay');if(m){m.classList.remove('in-view');void m.offsetWidth;m.classList.add('in-view');$('#menuTitle').textContent='Menu du '+b.textContent.toLowerCase()}});
+/* lookbook */
+$$('[data-lb]').forEach(b=>b.onclick=()=>{const l=$('#lb');l.scrollBy({left:(b.dataset.lb==='n'?1:-1)*l.clientWidth*.8,behavior:'smooth'})});
+/* apparitions */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in-view')}),{threshold:.2});
+$$('.rv,.steps,.rows').forEach(el=>io.observe(el));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
