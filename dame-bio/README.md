@@ -9,7 +9,7 @@ Fichier principal : `index.html` (une seule page, les images sont dans `img/`). 
 - Liste des produits, ingrédients et prix
 - Délais et frais de livraison par zone
 - Moyens de paiement
-- Numéro WhatsApp : la maquette utilise le numéro public trouvé sur la fiche (+229 01 92 82 22 95). Il reste à confirmer avec Dame Bio que ce numéro est bien sur WhatsApp et que c'est celui à mettre sur le site.
+- Numéro WhatsApp : la maquette utilise le numéro WhatsApp affiché sur la page Facebook de Dame Bio (+229 61 90 56 17, écrit au nouveau format +229 01 61 90 56 17). Le numéro de la fiche Google (+229 01 92 82 22 95) n'a pas WhatsApp. Il reste à confirmer avec Dame Bio que c'est celui à mettre sur le site.
 - Les zones en pointillés dans la page sont des emplacements à remplir avec les vraies informations. Aucun prix, avis ou chiffre n'a été inventé.
 - Remplacer les photos d'exemple par les vraies photos de Dame Bio.
 
